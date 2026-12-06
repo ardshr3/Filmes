@@ -94,6 +94,10 @@ async function sortearFilme() {
 
     const titulo = filmes[indice];
 
+    alert("Filme sorteado: " + titulo);
+
+    console.log("Filme:", titulo);
+
     document.getElementById("resultado").innerHTML =
         "🔍 Buscando informações...";
 
@@ -104,6 +108,8 @@ async function sortearFilme() {
 );
 
         const dados = await resposta.json();
+
+        console.log("Dados TMDB", dados);
 
 console.log("Título:", titulo);
 console.log("Resposta completa:", dados);
