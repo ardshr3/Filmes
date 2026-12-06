@@ -105,8 +105,8 @@ async function sortearFilme() {
     try {
 
         const resposta = await fetch(
-            `https://api.themoviedb.org/3/search/movie?api_key=${API_KEY}&language=pt-BR&query=${encodeURIComponent(titulo)}`
-        );
+    `https://api.themoviedb.org/3/search/movie?api_key=${API_KEY}&language=pt-BR&query=${encodeURIComponent(titulo)}`
+);
 
         console.log("Status:", resposta.status);
 
@@ -127,7 +127,7 @@ async function sortearFilme() {
         }
 
         const poster =
-            `https://image.tmdb.org/t/p/w500${filme.poster_path}`;
+`https://image.tmdb.org/t/p/w500${filme.poster_path}`;
 
         document.getElementById("resultado").innerHTML = `
             <h2>${filme.title}</h2>
