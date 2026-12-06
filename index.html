@@ -105,15 +105,16 @@ async function sortearFilme() {
 
         const dados = await resposta.json();
 
-console.log("Dados TMDB:", dados);
+console.log("Título:", titulo);
+console.log("Resposta completa:", dados);
 
 const filme = dados.results[0];
 
-        if (!filme) {
-            document.getElementById("resultado").innerHTML =
-                `🎬 ${titulo}`;
-            return;
-        }
+console.log("Filme encontrado:", filme);
+
+if(filme){
+    console.log("Poster path:", filme.poster_path);
+}
 
         const poster =
             "https://image.tmdb.org/t/p/w500" +
