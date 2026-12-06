@@ -105,6 +105,8 @@ async function sortearFilme() {
 
         const dados = await resposta.json();
 
+        console.log(dados);
+
         const filme = dados.results[0];
 
         if (!filme) {
