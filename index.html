@@ -85,68 +85,68 @@ const API_KEY = "d5eda7e4a5388f602692b0a54af93d5a";
 
 async function sortearFilme() {
 
+    console.log("BOTÃO CLICADO");
+
     if (filmes.length === 0) {
-        alert("Ainda não há filmes carregados.");
+        alert("Nenhum filme carregado");
         return;
     }
 
-    const indice = Math.floor(Math.random() * filmes.length);
+    const indice =
+        Math.floor(Math.random() * filmes.length);
 
     const titulo = filmes[indice];
 
-    alert("Filme sorteado: " + titulo);
-
-    console.log("Filme:", titulo);
+    console.log("Título sorteado:", titulo);
 
     document.getElementById("resultado").innerHTML =
-        "🔍 Buscando informações...";
+        "Buscando informações...";
 
     try {
 
         const resposta = await fetch(
-  `https://api.themoviedb.org/3/search/movie?api_key=${API_KEY}&language=pt-BR&query=${encodeURIComponent(titulo)}`
-);
+            `https://api.themoviedb.org/3/search/movie?api_key=${API_KEY}&language=pt-BR&query=${encodeURIComponent(titulo)}`
+        );
+
+        console.log("Status:", resposta.status);
 
         const dados = await resposta.json();
 
-        console.log("Dados TMDB", dados);
+        console.log("Dados:", dados);
 
-console.log("Título:", titulo);
-console.log("Resposta completa:", dados);
+        const filme = dados.results?.[0];
 
-const filme = dados.results[0];
+        console.log("Filme:", filme);
 
-console.log("Filme encontrado:", filme);
+        if (!filme) {
 
-if(filme){
-    console.log("Poster path:", filme.poster_path);
-}
+            document.getElementById("resultado").innerHTML =
+                `🎬 ${titulo}<br>Filme não encontrado no TMDB`;
+
+            return;
+        }
 
         const poster =
-            "https://image.tmdb.org/t/p/w500" +
-            filme.poster_path;
+            `https://image.tmdb.org/t/p/w500${filme.poster_path}`;
 
         document.getElementById("resultado").innerHTML = `
             <h2>${filme.title}</h2>
+
             <img
                 src="${poster}"
+                width="300"
                 alt="${filme.title}"
-                style="max-width:300px;border-radius:10px;"
             >
 
-            <p><strong>⭐ Nota:</strong> ${filme.vote_average}</p>
-
-            <p style="max-width:700px;margin:auto;">
-                ${filme.overview}
-            </p>
+            <p>${filme.overview}</p>
         `;
 
-    } catch(error) {
+    } catch (erro) {
 
-        console.error(error);
+        console.error("ERRO TMDB:", erro);
 
         document.getElementById("resultado").innerHTML =
-            `🎬 ${titulo}`;
+            "Erro ao buscar informações do filme";
     }
 }
 
