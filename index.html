@@ -100,14 +100,14 @@ async function sortearFilme() {
     try {
 
         const resposta = await fetch(
-            `https://api.themoviedb.org/3/search/movie?api_key=${API_KEY}&language=pt-BR&query=${encodeURIComponent(titulo)}`
-        );
+  `https://api.themoviedb.org/3/search/movie?api_key=${API_KEY}&language=pt-BR&query=${encodeURIComponent(titulo)}`
+);
 
         const dados = await resposta.json();
 
-        console.log(dados);
+console.log("Dados TMDB:", dados);
 
-        const filme = dados.results[0];
+const filme = dados.results[0];
 
         if (!filme) {
             document.getElementById("resultado").innerHTML =
