@@ -81,18 +81,64 @@ async function carregarFilmes() {
     }
 }
 
-function sortearFilme() {
+const API_KEY = "d5eda7e4a5388f602692b0a54af93d5a";
 
-    if(filmes.length === 0){
+async function sortearFilme() {
+
+    if (filmes.length === 0) {
         alert("Ainda não há filmes carregados.");
         return;
     }
 
-    const indice =
-        Math.floor(Math.random() * filmes.length);
+    const indice = Math.floor(Math.random() * filmes.length);
+
+    const titulo = filmes[indice];
 
     document.getElementById("resultado").innerHTML =
-        `🎥 <strong>${filmes[indice]}</strong>`;
+        "🔍 Buscando informações...";
+
+    try {
+
+        const resposta = await fetch(
+            `https://api.themoviedb.org/3/search/movie?api_key=${API_KEY}&language=pt-BR&query=${encodeURIComponent(titulo)}`
+        );
+
+        const dados = await resposta.json();
+
+        const filme = dados.results[0];
+
+        if (!filme) {
+            document.getElementById("resultado").innerHTML =
+                `🎬 ${titulo}`;
+            return;
+        }
+
+        const poster =
+            "https://image.tmdb.org/t/p/w500" +
+            filme.poster_path;
+
+        document.getElementById("resultado").innerHTML = `
+            <h2>${filme.title}</h2>
+            <img
+                src="${poster}"
+                alt="${filme.title}"
+                style="max-width:300px;border-radius:10px;"
+            >
+
+            <p><strong>⭐ Nota:</strong> ${filme.vote_average}</p>
+
+            <p style="max-width:700px;margin:auto;">
+                ${filme.overview}
+            </p>
+        `;
+
+    } catch(error) {
+
+        console.error(error);
+
+        document.getElementById("resultado").innerHTML =
+            `🎬 ${titulo}`;
+    }
 }
 
 carregarFilmes();
