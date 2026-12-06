@@ -116,7 +116,7 @@ async function sortearFilme() {
 
         const filme = dados.results?.[0];
 
-        console.log("Filme:", filme);
+        console.log("Filme encontrado:", filme);
 
         if (!filme) {
 
@@ -128,6 +128,8 @@ async function sortearFilme() {
 
         const poster =
     `https://image.tmdb.org/t/p/w500${filme.poster_path}`;
+
+        console.log("Poster:", poster);
 
         document.getElementById("resultado").innerHTML = `
     <h2>${filme.title}</h2>
