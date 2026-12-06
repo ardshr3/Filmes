@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meu Sorteador de Filmes</title>
+
+<style>
+body{
+    background:#121212;
+    color:white;
+    text-align:center;
+    font-family:Arial, sans-serif;
+    padding:50px;
+}
+
+h1{
+    color:#f5c518;
+}
+
+button{
+    background:#f5c518;
+    border:none;
+    padding:15px 30px;
+    font-size:18px;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+#resultado{
+    margin-top:30px;
+    font-size:24px;
+    padding:20px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎬 Filme da Noite</h1>
+
+<p id="status">Carregando filmes...</p>
+
+<button onclick="sortearFilme()">
+🎲 Sortear Filme
+</button>
+
+<div id="resultado"></div>
+
+<script>
+
+const URL_PLANILHA =
+"https://docs.google.com/spreadsheets/d/e/2PACX-1vRSvVcdzD0hprnIpf46TGhkrBhDgpUp8M2_sZIwQlzrVM0WUA2Uhadvavtukc7Uf-xdIbG8DyzdqhDV/pub?output=csv";
+
+let filmes = [];
+
+async function carregarFilmes() {
+
+    try {
+
+        const resposta = await fetch(URL_PLANILHA);
+
+        const texto = await resposta.text();
+
+        const linhas = texto.split("\n");
+
+        filmes = linhas
+            .slice(1)
+            .map(linha => linha.trim())
+            .filter(linha => linha !== "");
+
+        document.getElementById("status").innerHTML =
+            `✅ ${filmes.length} filmes carregados`;
+
+    } catch(error) {
+
+        document.getElementById("status").innerHTML =
+            "❌ Erro ao carregar planilha";
+
+        console.error(error);
+    }
+}
+
+function sortearFilme() {
+
+    if(filmes.length === 0){
+        alert("Ainda não há filmes carregados.");
+        return;
+    }
+
+    const indice =
+        Math.floor(Math.random() * filmes.length);
+
+    document.getElementById("resultado").innerHTML =
+        `🎥 <strong>${filmes[indice]}</strong>`;
+}
+
+carregarFilmes();
+
+</script>
+
+</body>
+</html>
