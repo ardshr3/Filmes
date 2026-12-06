@@ -127,19 +127,23 @@ async function sortearFilme() {
         }
 
         const poster =
-`https://image.tmdb.org/t/p/w500${filme.poster_path}`;
+    `https://image.tmdb.org/t/p/w500${filme.poster_path}`;
 
         document.getElementById("resultado").innerHTML = `
-            <h2>${filme.title}</h2>
+    <h2>${filme.title}</h2>
 
-            <img
-                src="${poster}"
-                width="300"
-                alt="${filme.title}"
-            >
+    <p>Poster URL:</p>
+    <p>${poster}</p>
 
-            <p>${filme.overview}</p>
-        `;
+    <img
+        src="${poster}"
+        width="300"
+        alt="${filme.title}"
+        style="border:3px solid red;"
+    >
+
+    <p>${filme.overview}</p>
+`;
 
     } catch (erro) {
 
